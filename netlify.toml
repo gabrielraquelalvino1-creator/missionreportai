@@ -2,14 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
-# Redireciona chamadas de API do frontend no Netlify para o backend no Render
 [[redirects]]
   from = "/api/*"
   to = "https://mission-reportai-api-atual.onrender.com/api/:splat"
   status = 200
   force = true
 
-# Redireciona todas as outras rotas do frontend SPA para o index.html
 [[redirects]]
   from = "/*"
   to = "/index.html"
