@@ -1,0 +1,6 @@
+{
+  "name": "Mission Report AI",
+  "description": "Plataforma de comunicação missionária e gestão de relatórios com diagramação automática estilo revista por IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

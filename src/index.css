@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    
+    --bg-paper: #F5F2ED;
+    --bg-surface: #FCFAF7;
+    --bg-card: #FAF6F0;
+    --bg-dark: #1A1A1A;
+    
+    --text-primary: #1A1A1A;
+    --text-secondary: #524B43;
+    --text-muted: #7E7469;
+    
+    --color-terracotta: #C18C5D;
+    --color-terracotta-dark: #A26E41;
+    --color-terracotta-light: #F4ECE1;
+    
+    --border-subtle: #E5DDD0;
+    --border-strong: #D4C6B5;
+  }
+
+  body {
+    background-color: var(--bg-paper);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F0EAE1;
+}
+::-webkit-scrollbar-thumb {
+  background: #C18C5D40;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C18C5D80;
+}
+
+/* Magazine print overrides */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
