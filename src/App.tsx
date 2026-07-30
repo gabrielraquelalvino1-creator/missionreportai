@@ -20,7 +20,19 @@ import {
   saveStoredReports,
 } from './lib/storage';
 
-import { Navbar } from './components/Navbar';
+import { Navbar } from './components/Navbar'
+  <Navbar
+    activeTab={activeTab}
+    setActiveTab={(tab) => {
+      setSelectedReportForReader(null);
+      setActiveTab(tab);
+    }}
+    profile={profile}
+    onOpenProfile={() => setIsProfileModalOpen(true)}
+    onOpenLogin={() => setIsAuthModalOpen(true)}
+    onLogout={handleLogout}
+  />;
+
 import { DashboardView } from './components/DashboardView';
 import { ActivitiesListView } from './components/ActivitiesListView';
 import { PrayerRequestsView } from './components/PrayerRequestsView';
@@ -73,6 +85,15 @@ export function App() {
   }, [reports]);
 
   // Handlers
+  
+  const handleLogout = () => {
+    setProfile((prev) => ({
+      ...prev,
+      isLoggedIn: false,
+    }));
+    setIsAuthModalOpen(true);
+  };
+  
   const handleSaveProfile = (updatedProfile: MissionaryProfile) => {
     setProfile(updatedProfile);
   };
